@@ -1,0 +1,489 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model actions_log {
+  IP         String   @db.VarChar(256)
+  date       DateTime @default(now()) @db.DateTime(0)
+  action     String   @db.VarChar(256)
+  profile_id String   @db.VarChar(256)
+  user_id    String   @db.VarChar(256)
+
+  @@ignore
+}
+
+model announcements {
+  id              Int    @id @default(autoincrement())
+  text            String @db.Text
+  expiration_date String @db.VarChar(255)
+  active          Int    @default(0)
+  website         Int    @default(0)
+  organisation    Int    @default(0)
+  individual      Int    @default(0)
+}
+
+model clients {
+  id        Int      @id @default(autoincrement())
+  unique_id String?  @db.VarChar(100)
+  name      String   @db.VarChar(200)
+  email     String   @db.VarChar(200)
+  password  String   @db.VarChar(200)
+  job_title String   @db.VarChar(200)
+  company   String   @db.VarChar(200)
+  how       String   @db.VarChar(200)
+  phone     String   @db.VarChar(30)
+  date      DateTime @default(now()) @db.DateTime(0)
+}
+
+model company {
+  id                   Int    @id @default(autoincrement())
+  company_name         String @db.VarChar(255)
+  service_charge_value String @db.VarChar(255)
+  vat_charge_value     String @db.VarChar(255)
+  address              String @db.VarChar(255)
+  phone                String @db.VarChar(255)
+  country              String @db.VarChar(255)
+  message              String @db.Text
+  currency             String @db.VarChar(255)
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model deleted_profiles {
+  id               Int
+  vendor_id        Int
+  unique_id        String?   @db.VarChar(255)
+  first_name       String    @db.VarChar(255)
+  last_name        String    @db.VarChar(255)
+  experience       String?   @db.VarChar(255)
+  city             String    @db.VarChar(100)
+  country          String    @db.VarChar(255)
+  country_code     String    @db.VarChar(256)
+  citizenship      String    @db.VarChar(255)
+  primary_title    String    @db.VarChar(255)
+  english          String?   @db.VarChar(255)
+  reason           String?   @db.VarChar(255)
+  skills           String?   @db.VarChar(255)
+  comittment       String?   @db.VarChar(255)
+  linkedin         String    @db.VarChar(255)
+  github           String    @db.VarChar(255)
+  userPhoto        String?   @db.VarChar(255)
+  userResume       String?   @db.VarChar(255)
+  bio              String    @db.Text
+  soft_skill       String    @db.Text
+  active           Boolean   @default(true)
+  pph              Float     @default(0)
+  ppm              Float     @default(0)
+  ppm_max          Int       @default(0)
+  ppm_min          Int       @default(0)
+  currency         String    @default("INR") @db.VarChar(20)
+  views            Int       @default(0)
+  hire             BigInt    @default(0)
+  share            BigInt    @default(0)
+  pdf              BigInt    @default(0)
+  profile_url      String    @db.Text
+  date             DateTime  @default(now()) @db.Date
+  last_modified    String    @default(dbgenerated("(current_timestamp())")) @db.VarChar(255)
+  approval         Int       @default(0)
+  work_location    String    @db.Text
+  job_status       String    @db.VarChar(255)
+  notice_period    Int       @default(0)
+  upvotes          Int       @default(0)
+  work_visa_status String?   @db.VarChar(50)
+  verified         Int       @default(0) @db.SmallInt
+  verified_date    DateTime? @db.Date
+  custom_url       String?   @db.Text
+  highlight        Int       @default(0) @db.TinyInt
+  highlight_text   String    @db.VarChar(100)
+  last_login       DateTime? @db.DateTime(0)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model deleted_profiles_cert {
+  id         Int
+  profile_id Int
+  name       String @db.VarChar(255)
+  issuer     String @db.VarChar(200)
+  year       Int
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model deleted_profiles_edu {
+  id         Int
+  profile_id Int
+  degree     String @db.VarChar(255)
+  major      String @db.VarChar(255)
+  univ       String @db.VarChar(255)
+  edu_start  String @db.VarChar(255)
+  edu_end    String @db.VarChar(255)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model deleted_profiles_exp {
+  id           Int
+  profile_id   Int
+  company_name String @db.VarChar(255)
+  title        String @db.VarChar(255)
+  location     String @db.VarChar(255)
+  emp_type     String @db.VarChar(255)
+  start        String @db.VarChar(255)
+  end          String @db.VarChar(255)
+  description  String @db.Text
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model deleted_profiles_pro {
+  id               Int
+  profile_id       Int
+  title            String @db.VarChar(255)
+  technologies     String @db.VarChar(255)
+  pro_start        String @db.VarChar(255)
+  pro_end          String @db.VarChar(255)
+  description      String @db.Text
+  responsibilities String @db.Text
+  url              String @db.VarChar(100)
+  industry         String @db.VarChar(100)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model deleted_profiles_skills {
+  id         Int
+  profile_id Int
+  name       String @db.VarChar(255)
+  year       Int
+  month      Int
+  active     Int    @default(1)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model deleted_stores {
+  id            Int
+  name          String  @db.VarChar(255)
+  website       String? @db.VarChar(255)
+  registered_as String? @db.VarChar(255)
+  active        Int
+  date          String  @db.VarChar(20)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model deleted_users {
+  id            Int
+  username      String  @db.VarChar(255)
+  password      String  @db.VarChar(255)
+  email         String  @db.VarChar(255)
+  firstname     String  @db.VarChar(255)
+  lastname      String  @db.VarChar(255)
+  phone         String  @db.VarChar(255)
+  gender        Int
+  store_id      Int
+  registered_as Int
+  city          String  @db.VarChar(100)
+  job_title     String  @db.VarChar(200)
+  cin_gst       String  @map("cin/gst") @db.VarChar(50)
+  referral_code String  @db.VarChar(100)
+  reminder      Int     @default(1)
+  unique_id     String? @db.VarChar(100)
+
+  @@ignore
+}
+
+model email_reminders {
+  id      Int    @id @default(autoincrement())
+  user_id Int
+  email   String @db.VarChar(300)
+  date    String @default(dbgenerated("(current_timestamp())")) @db.VarChar(100)
+  status  String @default("success") @db.VarChar(100)
+}
+
+model groups {
+  id         Int    @id @default(autoincrement())
+  group_name String @db.VarChar(255)
+  permission String @db.Text
+}
+
+model invite_job_profile_list {
+  invite_id     Int     @id @default(autoincrement())
+  jd_id         String? @db.Text
+  name          String? @db.Text
+  email         String? @db.Text
+  test_status   Int     @default(0)
+  test_answer   String? @db.Text
+  test_score    String? @db.Text
+  test_feedback String? @db.Text
+}
+
+model job_profile_list {
+  link_id       Int      @id @default(autoincrement())
+  jd_id         String?  @db.VarChar(255)
+  unique_id     String?  @db.VarChar(255)
+  date          DateTime @default(now()) @db.Date
+  status        String   @default("Pending Review") @db.VarChar(200)
+  test_status   Int      @default(0)
+  test_answer   String?  @db.Text
+  test_score    Int?
+  test_feedback String?  @db.Text
+}
+
+model notification {
+  id              Int      @id @default(autoincrement())
+  title           String   @db.Text
+  text            String   @db.Text
+  expiration_date String   @db.VarChar(255)
+  active          Int      @default(0)
+  website         Int      @default(0)
+  organisation    Int      @default(0)
+  individual      Int      @default(0)
+  admin           Int      @default(0)
+  client          Int      @default(0)
+  created_at      DateTime @default(now()) @db.Timestamp(0)
+}
+
+model popup_notification_tracker {
+  id              Int    @id @default(autoincrement())
+  notification_id Int
+  user_id         Int
+  type            String @db.VarChar(50)
+  seen            Int
+}
+
+model profiles {
+  id               Int               @id @default(autoincrement())
+  vendor_id        Int
+  unique_id        String?           @db.VarChar(255)
+  first_name       String            @db.VarChar(255)
+  last_name        String            @db.VarChar(255)
+  experience       String?           @db.VarChar(255)
+  city             String            @db.VarChar(100)
+  country          String            @db.VarChar(255)
+  country_code     String            @db.VarChar(256)
+  citizenship      String            @db.VarChar(255)
+  primary_title    String            @db.VarChar(255)
+  english          String?           @db.VarChar(255)
+  reason           String?           @db.VarChar(255)
+  skills           String?           @db.VarChar(255)
+  comittment       String?           @db.VarChar(255)
+  linkedin         String            @db.VarChar(255)
+  github           String            @db.VarChar(255)
+  userPhoto        String?           @db.VarChar(255)
+  userResume       String?           @db.VarChar(255)
+  bio              String            @db.Text
+  soft_skill       String            @db.Text
+  active           Boolean           @default(true)
+  pph              Float             @default(0)
+  ppm              Float             @default(0)
+  ppm_max          Int               @default(0)
+  ppm_min          Int               @default(0)
+  currency         String            @default("INR") @db.VarChar(20)
+  views            Int               @default(0)
+  hire             BigInt            @default(0)
+  share            BigInt            @default(0)
+  pdf              BigInt            @default(0)
+  v_pdf            Int               @default(0)
+  profile_url      String            @db.Text
+  date             DateTime          @default(now()) @db.Date
+  approval         Int               @default(0)
+  work_location    String            @db.Text
+  job_status       String            @db.VarChar(255)
+  notice_period    Int
+  last_modified    String            @default(dbgenerated("(current_timestamp())")) @db.VarChar(255)
+  verified         Int               @default(0) @db.TinyInt
+  verified_date    DateTime?         @db.Date
+  work_visa_status String?           @db.VarChar(100)
+  upvotes          Int               @default(0)
+  custom_url       String?           @db.Text
+  highlight        Int               @default(0) @db.TinyInt
+  highlight_text   String            @db.VarChar(200)
+  last_login       DateTime?         @db.DateTime(0)
+  approver         Int?
+  profiles_cert    profiles_cert[]
+  profiles_skills  profiles_skills[]
+
+  @@index([vendor_id], map: "vendor_id")
+}
+
+model profiles_cert {
+  id         Int      @id @default(autoincrement())
+  profile_id Int
+  name       String   @db.VarChar(255)
+  issuer     String   @db.VarChar(200)
+  year       Int
+  profiles   profiles @relation(fields: [profile_id], references: [id], onUpdate: Restrict, map: "profiles_cert_ibfk_1")
+
+  @@index([profile_id], map: "profile_id")
+}
+
+model profiles_edu {
+  id         Int    @id @default(autoincrement())
+  profile_id Int
+  degree     String @db.VarChar(255)
+  major      String @db.VarChar(255)
+  univ       String @db.VarChar(255)
+  edu_start  String @db.VarChar(255)
+  edu_end    String @db.VarChar(255)
+
+  @@index([profile_id], map: "profile_id")
+}
+
+model profiles_exp {
+  id           Int    @id @default(autoincrement())
+  profile_id   Int
+  company_name String @db.VarChar(255)
+  title        String @db.VarChar(255)
+  location     String @db.VarChar(255)
+  emp_type     String @db.VarChar(255)
+  start        String @db.VarChar(255)
+  end          String @db.VarChar(255)
+  description  String @db.Text
+
+  @@index([profile_id], map: "profile_id")
+}
+
+model profiles_pro {
+  id               Int    @id @default(autoincrement())
+  profile_id       Int
+  title            String @db.VarChar(255)
+  technologies     String @db.VarChar(255)
+  pro_start        String @db.VarChar(255)
+  pro_end          String @db.VarChar(255)
+  description      String @db.Text
+  responsibilities String @db.Text
+  url              String @db.VarChar(100)
+  industry         String @db.VarChar(100)
+
+  @@index([profile_id], map: "profile_id")
+}
+
+model profiles_skills {
+  id         Int      @id @default(autoincrement())
+  profile_id Int
+  name       String   @db.VarChar(255)
+  year       Int
+  month      Int
+  active     Int      @default(1)
+  profiles   profiles @relation(fields: [profile_id], references: [id], onUpdate: Restrict, map: "profiles_skills_ibfk_1")
+
+  @@index([profile_id], map: "profile_id")
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model request_logs {
+  IP      String   @db.VarChar(256)
+  date    DateTime @default(now()) @db.DateTime(0)
+  url     String   @db.Text
+  status  String   @db.VarChar(256)
+  user_id BigInt
+
+  @@ignore
+}
+
+model requirements {
+  id                Int      @id @default(autoincrement())
+  jd_id             String   @db.VarChar(20)
+  job_title         String   @db.VarChar(200)
+  technical_skills  String   @db.Text
+  experience        Int
+  job_description   String   @db.Text
+  employment_type   String   @db.VarChar(100)
+  job_location_type String   @db.VarChar(100)
+  location          String   @db.VarChar(255)
+  interview_rounds  Int
+  budget_currency   String   @db.VarChar(100)
+  budget_min        Int
+  budget_max        Int
+  date              String   @default(dbgenerated("(current_timestamp())")) @db.VarChar(100)
+  valid_through     DateTime @db.Date
+  hide_budget       Int
+  status            Int      @default(1)
+  url               String   @db.VarChar(255)
+  company_logo      String?  @db.VarChar(255)
+  creation_date     DateTime @default(now()) @db.Date
+  type              String   @default("admin") @db.VarChar(100)
+  client_id         String?  @db.VarChar(100)
+  approval          Int      @default(1) @db.TinyInt
+  vendor_id         String?  @db.VarChar(100)
+  budget_interval   String   @default("monthly") @db.Text
+  questions         String?  @db.Text
+  answers           String?  @db.Text
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model search_reports {
+  IP              String @db.VarChar(40)
+  date_added      String @default(dbgenerated("(current_timestamp())")) @db.VarChar(40)
+  skills          String @db.VarChar(200)
+  experience      String @db.VarChar(100)
+  industries      String @db.VarChar(200)
+  exact_results   String @db.VarChar(50)
+  partial_results String @db.VarChar(50)
+  show_searches   Int    @default(1) @db.TinyInt
+
+  @@ignore
+}
+
+model skilsets {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique(map: "skill name") @db.VarChar(255)
+  description String?  @db.VarChar(255)
+  active      Boolean  @default(true)
+  created_on  DateTime @default(now()) @db.DateTime(0)
+  modified_on DateTime @default(now()) @db.Timestamp(0)
+}
+
+model stores {
+  id            Int     @id @default(autoincrement())
+  name          String  @db.VarChar(255)
+  website       String? @db.VarChar(255)
+  registered_as String? @db.VarChar(255)
+  active        Int
+  date          String  @db.VarChar(20)
+
+  @@index([id], map: "id")
+}
+
+model user_group {
+  id       Int @id @default(autoincrement())
+  user_id  Int
+  group_id Int
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model users {
+  id            Int     @id @default(autoincrement())
+  username      String  @db.VarChar(255)
+  password      String  @db.VarChar(255)
+  email         String  @db.VarChar(255)
+  firstname     String  @db.VarChar(255)
+  lastname      String  @db.VarChar(255)
+  phone         String  @db.VarChar(255)
+  gender        Int
+  store_id      Int
+  registered_as Int
+  city          String  @db.VarChar(100)
+  job_title     String  @db.VarChar(200)
+  cin_gst       String  @map("cin/gst") @db.VarChar(50)
+  referral_code String  @db.VarChar(100)
+  reminder      Int     @default(1)
+  unique_id     String? @db.VarChar(100)
+
+  @@index([store_id], map: "store_id")
+}
